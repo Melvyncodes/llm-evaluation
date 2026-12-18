@@ -1,5 +1,5 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Answer Ledger</title><link rel="stylesheet" href="./style.css"></head>
-<body><main><header><h1>Answer Ledger</h1><p>Compare a candidate answer with a fixed baseline on three support prompts. Edit a response to see which checks change.</p></header>
-<section class="totals" aria-label="Suite scores"><div>Baseline<strong>2 / 3</strong></div><div>Candidate<strong id="score" aria-live="polite"></strong></div></section>
-<div id="cases"></div><button id="reset" type="button">Restore sample answers</button></main><script type="module" src="./app.mjs"></script></body></html>
+<body><main><header><h1>Answer Ledger</h1><p>Benchmark strict support-response contracts. Import a run from a local model or edit the example answers. Scores are case-level checks, not general model quality.</p></header>
+<section class="totals" aria-label="Suite scores"><div>Baseline fixture<strong id="baseline-score"></strong></div><div><span id="candidate-label">Candidate fixture</span><strong id="score" aria-live="polite"></strong></div></section>
+<section class="import" aria-label="Local model run"><label for="report">Import an Answer Ledger report</label><input id="report" type="file" accept=".json,application/json"><label for="run">Choose imported model</label><select id="run" disabled><option value="">No report loaded</option></select><p role="status" id="import-status">The GitHub repo includes the local runner. Imports stay in this tab.</p></section><div id="cases"></div><button id="reset" type="button">Restore sample answers</button></main><script type="module" src="./app.mjs"></script></body></html>

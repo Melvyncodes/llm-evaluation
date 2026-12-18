@@ -1,11 +1,26 @@
 # Answer Ledger
-An offline LLM evaluation workbench for comparing pasted responses against a fixed, illustrative baseline. Replace any candidate answer to rerun the suite immediately. Try “pen and ruler” in the second case. The score moves from 2/3 to 3/3. Restore sample answers to reset.
 
-## Run
-With Node 20+ run `node --test` here. With Python 3 run `python -m http.server 8000` and visit http://localhost:8000/. GitHub Pages can serve the same files from the repository root.
+Run and compare local LLM responses on twelve small, deterministic support tasks. The benchmark covers classification, extraction, exact JSON shapes, arithmetic, abstention and citation selection. The browser workbench has an explicitly hand-authored baseline, editable candidates and a report importer. A toy baseline is not a model result.
 
-## How grading works
-grading.mjs defines three cases and checks a normalized label, whole English words, and a numeric JSON field. app.mjs binds edits to per-case explanations and a suite total. Edits live in the current tab until refresh. The examples are authored fixtures. A passing keyword check can still accept a factually wrong answer. No inference service or API key is involved.
+[Open the browser workbench](https://melvyncodes.github.io/llm-evaluation/).
 
-## Design references
-[Promptfoo deterministic metrics](https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/) informed explicit, rule-specific verdicts. [OpenAI Evals](https://github.com/openai/evals) informed the fixed collection of examples and repeatable suite score. Original prompts, code and editorial comparison layout.
+## Benchmark your models
+
+Requires Node.js 22+ and a [local Ollama](https://ollama.com/) server with at least one installed model. Use the exact tags from `ollama list`. A one-time model download may be needed; inference runs on your computer, not a paid API.
+
+```sh
+node eval.mjs --model FIRST_INSTALLED_TAG --model SECOND_INSTALLED_TAG > results.json
+node --test
+```
+
+Import `results.json` in the demo, choose a run, and review each contract. You can also interpret the JSON directly. Nonzero exit means a transport/protocol error was observed; a JSON report is still saved for diagnosis. Wrong answers are graded failures, not process errors. Per-case elapsed time includes local service overhead and possible model loading. Run reports can contain generated text; don't share them without reviewing.
+
+## Scoring
+
+- One request per case and model. Both models receive the same question and output shape, never the reference values. Fixed seed and zero temperature improve reproducibility, but kernels and model releases can still differ.
+- Expected JSON keys, types and values must match. Arrays distinguish missing, duplicate and extra terms. The two-object case is order independent; escalation steps are ordered. Only exact normalized labels are accepted, not substring hits such as “neither pen nor ruler.”
+- The browser validates version, model IDs, report size and case coverage. It recomputes verdicts instead of trusting imported scores. Unavailable responses are flagged separately; they are not counted as passes.
+- This suite uses authored fictional prompts. It measures compliance with twelve reference contracts, not general quality, fairness, safety, or unconstrained reasoning. Exact string grading can reject valid paraphrases. Standard JSON parsing uses last-key-wins for repeated keys.
+- Tests verify the CLI against a mock model server on the real loopback port, grader negatives, accounting, and corrupted report behavior. These fixtures do not make any claims about the scores of downloaded weights.
+
+No accounts, analytics or hosted model endpoint are required by the workbench.

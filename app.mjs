@@ -23,7 +23,7 @@ for (const [index, item] of cases.entries()) {
   card.querySelector(".baseline").textContent = "Baseline · " + (grade(item,item.sample).pass ? "Pass" : "Fail") + " · " + item.sample;
   const input = card.querySelector("textarea");
   input.value = item.sample;
-  input.setAttribute("aria-label", item.rule + " candidate response");
+  input.setAttribute("aria-label", item.rule + " candidate response: " + item.id);
   input.addEventListener("input", () => { activeErrors.delete(index); modelLabel.textContent="Candidate (edited)"; update(); });
   inputs[index] = input;
   outputs[index] = card.querySelector("output");

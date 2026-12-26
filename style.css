@@ -1,3 +1,13 @@
 *{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#241d21;font:1rem/1.5 "Instrument Sans",Arial,sans-serif}main{max-width:62rem;margin:auto;padding:clamp(1rem,5vw,4rem)}header{border-top:8px solid #752540}h1,h2,strong{font-family:"Baskervville",Georgia,serif}h1{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.065em;line-height:1;margin:.45em 0 .18em}header p{max-width:37rem}.totals{display:flex;gap:3rem;background:#542239;color:white;padding:1rem 1.5rem}.totals strong{display:block;font-size:2rem}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;padding:1.35rem 0;border-bottom:1px solid #bcaeb2}h2{margin:0;font-size:1.55rem}article p{margin:.4em 0}label{font-weight:700;display:block}textarea{width:100%;min-height:4rem;padding:.65rem;font:inherit;background:#fff;border:1px solid #786672;color:inherit}output{display:block;font-weight:700}button{margin-top:1rem;padding:.65rem 1rem;background:#542239;color:white;border:0;font:inherit;cursor:pointer}@media(max-width:38rem){article{grid-template-columns:1fr;gap:.5rem}}
 
 .import{margin:1.2rem 0;padding:1rem;border:1px solid #bcaeb2}.import input,.import select{max-width:100%;font:inherit}.import label:not(:first-child){margin-top:.6rem}#candidate-label{overflow-wrap:anywhere}.totals{flex-wrap:wrap;gap:1rem 3rem}:focus-visible{outline:2px solid #752540;outline-offset:3px}
+
+
+/* Distinguish passing, failed and unavailable responses */
+#cases article{border-left:4px solid #867565;padding-left:1.2rem}#cases article:has([data-grade=pass]){border-color:#366248}#cases article:has([data-grade=fail]){border-color:#aa4027}#cases textarea{resize:vertical;line-height:1.55}#cases output{display:block;font-weight:600}#score{font-variant-numeric:tabular-nums}
+:where(h1,h2,h3){text-wrap:balance}
+:where(button,summary,a,input,textarea,select):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+:where(button,select,summary){cursor:pointer}
+:where(button:disabled,select:disabled){cursor:default}
+@media(max-width:40rem){main,fieldset,section,article,form,form>*{min-width:0}h1,h2,h3,p,li,dd{overflow-wrap:anywhere}input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px;max-width:100%}button,summary{min-height:44px}}
+@media(prefers-reduced-motion:no-preference){button:not(:disabled){transition:filter .16s ease,box-shadow .16s ease}button:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 2px 7px #0002}}

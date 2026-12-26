@@ -8,8 +8,9 @@ let runs=[], activeErrors=new Set();
 function update() {
   let passed = 0;
   cases.forEach((item, index) => {
-    if(activeErrors.has(index)) { outputs[index].textContent="Error · model produced no usable response"; return; }
+    if(activeErrors.has(index)) { outputs[index].dataset.grade="error"; outputs[index].textContent="Error · model produced no usable response"; return; }
     const result = grade(item, inputs[index].value);
+    outputs[index].dataset.grade=result.pass?"pass":"fail";
     outputs[index].textContent = (result.pass ? "Pass" : "Fail") + " · " + result.reason;
     passed += Number(result.pass);
   });
@@ -67,3 +68,5 @@ document.querySelector('#report').addEventListener('change',async event=>{
     imported.textContent='Report not imported: '+error.message+' Existing comparison unchanged.';
   } finally {event.target.value='';}
 });
+
+

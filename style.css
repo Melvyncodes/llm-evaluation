@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600;700&display=swap");
 *{box-sizing:border-box}body{margin:0;background:#F6F3FC;color:#2C1541;font:1rem/1.5 "Instrument Sans",Arial,sans-serif}main{max-width:62rem;margin:auto;padding:clamp(1rem,5vw,4rem)}header{border-top:8px solid #4B0082}h1,h2,strong{font-family:"Baskervville",Georgia,serif}h1{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.065em;line-height:1;margin:.45em 0 .18em}header p{max-width:37rem}.totals{display:flex;gap:3rem;background:#4B0082;color:white;padding:1rem 1.5rem}.totals strong{display:block;font-size:2rem}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;padding:1.35rem 0;border-bottom:1px solid #DCD2E7}h2{margin:0;font-size:1.55rem}article p{margin:.4em 0}label{font-weight:700;display:block}textarea{width:100%;min-height:4rem;padding:.65rem;font:inherit;background:#FFFFFF;border:1px solid #605276;color:inherit}output{display:block;font-weight:700}button{margin-top:1rem;padding:.65rem 1rem;background:#4B0082;color:white;border:0;font:inherit;cursor:pointer}@media(max-width:38rem){article{grid-template-columns:1fr;gap:.5rem}}
 
 .import{margin:1.2rem 0;padding:1rem;border:1px solid #DCD2E7}.import input,.import select{max-width:100%;font:inherit}.import label:not(:first-child){margin-top:.6rem}#candidate-label{overflow-wrap:anywhere}.totals{flex-wrap:wrap;gap:1rem 3rem}:focus-visible{outline:2px solid #4B0082;outline-offset:3px}
@@ -53,4 +54,23 @@ textarea{background:var(--page)}
 
 
 
+}
+
+/* Fraunces headings and Inter interface */
+:root {
+  --display-face: "Fraunces", Georgia, serif;
+  --reading-face: "Inter", system-ui, sans-serif;
+}
+html, body, body :is(button, input, select, label, legend, summary, dt, dd, footer) {font-family:var(--reading-face)}
+body :is(h1,h2,h3) {font-family:var(--display-face);font-weight:600;line-height:1.14}
+body header h1, body #home h1, body .mast h1, body .hero h1 {letter-spacing:-.015em;line-height:1.12;font-weight:600}
+body h2, body h3 {letter-spacing:-.015em;text-wrap:balance}
+body :is(button,legend) {font-weight:700}
+body :is(td,dd,output) {font-variant-numeric:tabular-nums}
+
+
+
+@media(max-width:40rem){
+  body :is(h1,h2,h3,button,label){overflow-wrap:anywhere}
+  body :is(input,textarea,select){font-size:1rem}
 }
